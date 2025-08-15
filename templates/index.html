@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📖 Book Narrator</title>
+</head>
+<body>
+    <h1>🗣 Narrate Your Book with XTTS</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <p><strong>1. Upload a book</strong> (PDF, TXT, DOCX, EPUB):</p>
+        <input type="file" name="book" accept=".pdf,.txt,.docx,.epub"><br><br>
+
+        <p><strong>OR paste your text here:</strong></p>
+        <textarea name="text" rows="6" cols="60" placeholder="Type or paste text here..."></textarea><br><br>
+
+        <p><strong>2. Upload a voice to clone (optional):</strong></p>
+        <input type="file" name="voice" accept=".wav"><br><br>
+
+        <label>Language:</label>
+        <input type="text" name="language" value="en"><br><br>
+
+        <button type="submit">🎤 Narrate</button>
+    </form>
+
+    {% if output_file %}
+    <hr>
+    <h2>🎧 Generated Narration:</h2>
+    <audio controls>
+        <source src="{{ output_file }}" type="audio/wav">
+    </audio>
+    <br>
+    <a href="{{ output_file }}" download>⬇ Download Narration</a>
+    {% endif %}
+</body>
+</html>
